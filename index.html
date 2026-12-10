@@ -1216,6 +1216,1218 @@
         animation: none !important;
       }
     }
+
+    /* ===== Cosmic Valley: self-contained farming game styles ===== */
+    .cosmic-wrap {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    .cosmic-panel {
+      border: 1px solid #ffffffd9;
+      border-radius: 26px;
+      padding: clamp(16px, 3vw, 26px);
+      background: linear-gradient(145deg, #ffffffd9, #eaf5f8df);
+      box-shadow: 0 18px 48px #476d8b20;
+    }
+
+    .cosmic-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 12px 0 18px;
+    }
+
+    .cosmic-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #e5f1fb;
+      color: #587b99;
+      font-size: .86rem;
+      border: 1px solid #fff;
+    }
+
+    .cosmic-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .cosmic-btn {
+      border: 1px solid #ffffffd9;
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: #496780;
+      background: linear-gradient(105deg, #f6c7d9, #c3e0f7);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 18px #608bb126;
+    }
+
+    .cosmic-btn:disabled {
+      opacity: .48;
+      cursor: not-allowed;
+      filter: grayscale(.25);
+    }
+
+    .cosmic-garden {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+      margin: 18px 0;
+    }
+
+    .farm-plot {
+      min-height: 142px;
+      border: 1px solid #ffffffd9;
+      border-radius: 18px;
+      padding: 12px 8px;
+      background: linear-gradient(160deg, #dff1e6, #c9e8d6);
+      color: #527965;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .farm-plot.locked {
+      background: linear-gradient(145deg, #e8edf4, #d9e1ec);
+      color: #8996a7;
+    }
+
+    .farm-plot .crop-emoji {
+      font-size: 2.2rem;
+      line-height: 1.25;
+    }
+
+    .farm-plot small {
+      font-size: .75rem;
+    }
+
+    .farm-plot .plot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .farm-plot .plot-actions button {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: .72rem;
+      background: #ffffffd9;
+      color: #587b70;
+      cursor: pointer;
+    }
+
+    .farm-plot .plot-actions button:disabled {
+      opacity: .45;
+    }
+
+    .cosmic-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .cosmic-subpanel {
+      border: 1px solid #ffffffd9;
+      border-radius: 19px;
+      padding: 14px;
+      background: #ffffffa8;
+      text-align: left;
+    }
+
+    .cosmic-subpanel h4 {
+      margin: 0 0 9px;
+      color: #41698a;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .cosmic-subpanel p {
+      font-size: .86rem;
+      margin: 6px 0;
+    }
+
+    .cosmic-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .cosmic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #edf5fa;
+      font-size: .82rem;
+    }
+
+    .cosmic-pet-scene {
+      height: 90px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: linear-gradient(#d9edfc 0 65%, #b9dfc3 65%);
+      margin: 9px 0;
+    }
+
+    .cosmic-pet {
+      position: absolute;
+      bottom: 12px;
+      left: 8%;
+      font-size: 2.5rem;
+      transform: scaleX(1);
+      animation: petWalk 12s linear infinite alternate;
+    }
+
+    @keyframes petWalk {
+      from {
+        left: 5%;
+        transform: scaleX(1)
+      }
+
+      to {
+        left: 82%;
+        transform: scaleX(-1)
+      }
+    }
+
+    .cosmic-progress {
+      height: 9px;
+      border-radius: 99px;
+      background: #dce8ef;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .cosmic-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #8fc6a8, #9bc9ed);
+      border-radius: 99px;
+      transition: width .3s;
+    }
+
+    .seed-picker {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #20384edb;
+    }
+
+    .seed-picker.open {
+      display: flex;
+    }
+
+    .seed-box {
+      width: min(430px, 100%);
+      border-radius: 23px;
+      padding: 22px;
+      background: linear-gradient(145deg, #fff, #f3f7fc);
+      box-shadow: 0 20px 60px #0003;
+    }
+
+    .seed-box h3 {
+      margin: 0 0 12px;
+      color: #41698a;
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    .seed-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px;
+      margin: 8px 0;
+      border: 1px solid #dceaf3;
+      border-radius: 13px;
+      background: #f6fbff;
+      text-align: left;
+    }
+
+    .seed-option button {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #dceefa;
+      color: #496780;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .legend-card {
+      padding: 5px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fff4c7, #e8c5ff, #bce8ff);
+      box-shadow: 0 5px 17px #9c7bd955;
+      position: relative;
+    }
+
+    .legend-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 2px solid #fff8dc;
+    }
+
+    .legend-card b {
+      display: block;
+      font-size: .66rem;
+      color: #76549b;
+      margin-top: 4px;
+    }
+
+    .legend-card small {
+      display: block;
+      font-size: .62rem;
+      color: #846b98;
+    }
+
+    .cosmic-toast {
+      min-height: 23px;
+      color: #6687a2;
+      font-size: .86rem;
+      margin: 10px 0;
+    }
+
+    @media(max-width:600px) {
+      .cosmic-garden {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .farm-plot {
+        min-height: 132px;
+      }
+
+      .cosmic-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+
+    /* COSMIC VALLEY GAME */
+    #game {
+      color: #eaf1ff
+    }
+
+    #game .section-head h2 {
+      color: #f3eaff
+    }
+
+    #game .section-head p {
+      color: #b9c7e8
+    }
+
+    #game .kicker {
+      color: #b9a9ff
+    }
+
+    .cosmic-shell {
+      width: min(100%, 980px);
+      margin: auto;
+      padding: clamp(14px, 3vw, 26px);
+      border: 1px solid #a9baff40;
+      border-radius: 28px;
+      background: radial-gradient(circle at 15% 0%, #473b80 0, transparent 38%), linear-gradient(145deg, #11172f, #1b2146 58%, #30264f);
+      box-shadow: 0 25px 75px #14132d66;
+      color: #edf1ff;
+      overflow: hidden
+    }
+
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .game-brand h3 {
+      font: 500 1.6rem 'Playfair Display';
+      margin: 0;
+      color: #fff
+    }
+
+    .game-brand small {
+      color: #b8c4e8
+    }
+
+    .wallet {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .wallet span {
+      padding: 8px 12px;
+      border-radius: 99px;
+      background: #ffffff12;
+      border: 1px solid #ffffff1c;
+      font-size: .84rem;
+      color: #f4eaff
+    }
+
+    .game-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0 15px
+    }
+
+    .game-tab {
+      border: 1px solid #aebaff3b;
+      background: #ffffff0b;
+      color: #d7dcff;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .game-tab.active {
+      background: linear-gradient(100deg, #8e7bdf, #d77eb5);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 5px 20px #b18bea55
+    }
+
+    .game-panel {
+      display: none
+    }
+
+    .game-panel.active {
+      display: block;
+      animation: appear .35s ease
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px
+    }
+
+    .panel-title h3 {
+      font: 500 1.5rem 'Playfair Display';
+      margin: 0;
+      color: #fff
+    }
+
+    .muted {
+      color: #b9c5e5;
+      font-size: .9rem;
+      line-height: 1.6
+    }
+
+    .farm-scene {
+      padding: 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #27365d, #29475a 54%, #315b4c);
+      border: 1px solid #c7d7ff28;
+      position: relative;
+      overflow: hidden
+    }
+
+    .farm-sky {
+      height: 70px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 80% 20%, #fff9 0 2px, transparent 3px), radial-gradient(circle at 15% 35%, #fff9 0 1px, transparent 2px), linear-gradient(120deg, #202b55, #62548b);
+      position: relative;
+      margin-bottom: 12px
+    }
+
+    .farm-sky:after {
+      content: '☾   ✦       ·       ✧       ✦';
+      position: absolute;
+      right: 16px;
+      top: 13px;
+      color: #f8eaff;
+      letter-spacing: 9px
+    }
+
+    .plot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .plot {
+      min-height: 126px;
+      border: 1px solid #ffffff22;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #71533f, #4c392f);
+      color: #fff;
+      padding: 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden
+    }
+
+    .plot.locked {
+      background: linear-gradient(150deg, #31364c, #202638);
+      border-style: dashed;
+      color: #a8b0ca;
+      align-items: center;
+      justify-content: center;
+      text-align: center
+    }
+
+    .plot.ready {
+      box-shadow: inset 0 0 0 2px #f5d77a, 0 0 18px #f5d77a35
+    }
+
+    .plot-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: .75rem;
+      color: #f2dfc6
+    }
+
+    .crop-emoji {
+      font-size: 2rem;
+      text-align: center;
+      filter: drop-shadow(0 3px 5px #0005)
+    }
+
+    .crop-name {
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 700
+    }
+
+    .plot button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 5px;
+      background: #e8c68c;
+      color: #503a2c;
+      font-weight: 700;
+      font-size: .78rem
+    }
+
+    .plot button:disabled {
+      opacity: .55
+    }
+
+    .plot .grow-track {
+      height: 5px;
+      border-radius: 8px;
+      background: #ffffff35;
+      overflow: hidden
+    }
+
+    .plot .grow-track i {
+      display: block;
+      height: 100%;
+      background: #b9e6a0;
+      width: 0
+    }
+
+    .shop-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .shop-item {
+      padding: 12px;
+      border: 1px solid #ffffff1c;
+      border-radius: 15px;
+      background: #ffffff0b;
+      text-align: center
+    }
+
+    .shop-item .seed {
+      font-size: 1.7rem
+    }
+
+    .shop-item strong {
+      display: block;
+      color: #fff;
+      margin: 4px 0
+    }
+
+    .shop-item small {
+      display: block;
+      color: #bac5e7;
+      margin-bottom: 9px
+    }
+
+    .shop-item button,
+    .action-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: linear-gradient(100deg, #9d91ed, #e18cbd);
+      color: #fff;
+      font-weight: 700
+    }
+
+    .action-btn.secondary {
+      background: #ffffff18;
+      border: 1px solid #ffffff25
+    }
+
+    .action-btn:disabled {
+      opacity: .4
+    }
+
+    .inventory-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #ffffff0b;
+      color: #d8e1ff;
+      font-size: .85rem
+    }
+
+    .inventory-bar button {
+      margin-left: auto
+    }
+
+    .seed-inventory {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 14px 0 12px;
+      padding: 13px 15px;
+      border: 1px solid #a8e6c34a;
+      border-radius: 16px;
+      background: linear-gradient(110deg, #173d3a99, #29375a99);
+      color: #f0fff8
+    }
+
+    .seed-inventory-icon {
+      font-size: 1.8rem
+    }
+
+    .seed-inventory-copy {
+      display: grid;
+      gap: 2px;
+      flex: 1
+    }
+
+    .seed-inventory-copy strong {
+      font-size: .95rem
+    }
+
+    .seed-inventory-copy small {
+      color: #c0d8d4
+    }
+
+    .seed-inventory-count {
+      font-size: .92rem;
+      color: #c9ffd9;
+      white-space: normal;
+      text-align: right
+    }
+
+    .seed-inventory.empty {
+      border-color: #ffb6a866;
+      background: #512b3b66
+    }
+
+    .seed-inventory.empty .seed-inventory-count {
+      color: #ffc3c3
+    }
+
+    .pet-stage {
+      min-height: 310px;
+      border-radius: 22px;
+      border: 1px solid #ffffff24;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 5%, #6d5ba2, #28355e 56%, #203f4c 100%)
+    }
+
+    .pet-stars {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 18%, #fff 0 1px, transparent 2px), radial-gradient(circle at 80% 25%, #fff 0 1px, transparent 2px), radial-gradient(circle at 45% 12%, #fff 0 1px, transparent 2px);
+      opacity: .7
+    }
+
+    .pet-moon {
+      position: absolute;
+      right: 9%;
+      top: 24px;
+      font-size: 2rem;
+      filter: drop-shadow(0 0 15px #fff)
+    }
+
+    .pet-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 65px;
+      background: linear-gradient(#426d59, #203d39);
+      border-radius: 50% 50% 0 0/25% 25% 0 0
+    }
+
+    .dino-walker {
+      position: absolute;
+      bottom: 42px;
+      left: 7%;
+      font-size: var(--dino-size, 3.8rem);
+      line-height: 1;
+      transform: scaleX(1);
+      filter: drop-shadow(0 8px 8px #0006);
+      animation: walkAcross 13s linear infinite, stepBounce .42s ease-in-out infinite;
+      z-index: 2;
+      transition: font-size 1s
+    }
+
+    .dino-walker.sleep {
+      animation: none;
+      filter: drop-shadow(0 0 15px #a9c8ff)
+    }
+
+    @keyframes walkAcross {
+      0% {
+        left: 7%;
+        transform: scaleX(1)
+      }
+
+      48% {
+        left: 78%;
+        transform: scaleX(1)
+      }
+
+      52% {
+        left: 78%;
+        transform: scaleX(-1)
+      }
+
+      100% {
+        left: 7%;
+        transform: scaleX(-1)
+      }
+    }
+
+    @keyframes stepBounce {
+      50% {
+        translate: 0 -7px
+      }
+    }
+
+    .pet-speech {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: #ffffffdf;
+      color: #38415e;
+      font-size: .8rem;
+      white-space: nowrap;
+      z-index: 3
+    }
+
+    .pet-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0
+    }
+
+    .pet-info strong {
+      color: #fff
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 99px;
+      background: #ffffff20;
+      overflow: hidden;
+      margin-top: 6px
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #80d6cb, #d5a9ff);
+      border-radius: 99px
+    }
+
+    .pet-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 14px
+    }
+
+    .pet-actions button {
+      flex: 1;
+      min-width: 125px
+    }
+
+    .quest-list {
+      display: grid;
+      gap: 10px
+    }
+
+    .quest {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: #ffffff0b;
+      border: 1px solid #ffffff17
+    }
+
+    .quest strong {
+      color: #fff
+    }
+
+    .quest small {
+      display: block;
+      color: #b9c5e5;
+      margin-top: 3px
+    }
+
+    .quest button {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: #bca4f2;
+      color: #2a2445;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    .quest button:disabled {
+      opacity: .45
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px
+    }
+
+    .card-tile {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: white;
+      text-align: center
+    }
+
+    .photo-card {
+      --shine: #ffe69b;
+      position: relative;
+      padding: 7px;
+      border-radius: 19px;
+      background: linear-gradient(135deg, #fff4b0, #b68bff, #fff0bd, #e8a5dc);
+      box-shadow: 0 0 10px #ffe9a766, 0 0 25px #d8aaff66;
+      animation: legendGlow 3s ease-in-out infinite alternate;
+      overflow: hidden
+    }
+
+    .photo-card:before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 16px;
+      border: 1px solid #fffbd5;
+      pointer-events: none;
+      z-index: 2
+    }
+
+    .photo-card:after {
+      content: '✦  ✧  ✦';
+      position: absolute;
+      top: 9px;
+      left: 0;
+      right: 0;
+      color: #fff9d9;
+      text-shadow: 0 0 9px #fff;
+      font-size: .7rem;
+      letter-spacing: 7px;
+      z-index: 3
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 12px
+    }
+
+    .card-tile:nth-child(2) .photo-card {
+      background: linear-gradient(135deg, #d8fbff, #79bce9, #e8c7ff, #fff)
+    }
+
+    .card-tile:nth-child(3) .photo-card {
+      background: linear-gradient(135deg, #fff0b8, #f4a9cf, #9b8bff, #fff5c7)
+    }
+
+    .card-tile:nth-child(4) .photo-card {
+      background: linear-gradient(135deg, #d9fff0, #7dd8c6, #b7a5ff, #fff)
+    }
+
+    .card-tile:nth-child(5) .photo-card {
+      background: linear-gradient(135deg, #ffe1ed, #ff9fbd, #d6a7ff, #fff0b8)
+    }
+
+    .card-tile:nth-child(2) .photo-card:before {
+      border: 2px double #d8f8ff
+    }
+
+    .card-tile:nth-child(3) .photo-card:before {
+      border: 2px dashed #fff1b5
+    }
+
+    .card-tile:nth-child(4) .photo-card:before {
+      border: 2px solid #c9ffed;
+      box-shadow: inset 0 0 12px #fff
+    }
+
+    .card-tile:nth-child(5) .photo-card:before {
+      border: 3px ridge #ffe1ed
+    }
+
+    .card-unknown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      background: radial-gradient(ellipse at 50% 42%, #6b5b9b 0%, #30274f 48%, #171d3a 100%);
+      color: #fff4c7;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(5rem, 15vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 0 12px #fff, 0 0 28px #c5a2ff, 0 0 48px #8acbff;
+      box-shadow: inset 0 0 24px #d8c3ff33
+    }
+
+    .card-tile.is-unknown {
+      cursor: default;
+      opacity: .88
+    }
+
+    .card-tile.is-unknown .photo-card {
+      filter: saturate(.72)
+    }
+
+    .card-tile.is-unknown .card-rarity {
+      color: #c7c5df
+    }
+
+    .card-name {
+      font: 500 .9rem 'Playfair Display';
+      margin: 8px 0 3px
+    }
+
+    .card-rarity {
+      font-size: .66rem;
+      letter-spacing: .14em;
+      color: #ffe8a2;
+      font-weight: 800
+    }
+
+    @keyframes legendGlow {
+      to {
+        box-shadow: 0 0 17px #fff0a9, 0 0 38px #d8aaffaa, 0 0 55px #9ccfff55;
+        filter: saturate(1.15)
+      }
+    }
+
+    .plant-picker {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #080d20df;
+      backdrop-filter: blur(9px)
+    }
+
+    .plant-picker.open {
+      display: flex
+    }
+
+    .plant-picker-box {
+      width: min(420px, 94vw);
+      padding: 22px;
+      border: 1px solid #b9a8ff88;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #1b2345, #30224b);
+      color: #f6f2ff;
+      box-shadow: 0 0 45px #9c80ff44
+    }
+
+    .plant-picker-box h3 {
+      font: 500 1.5rem Playfair Display;
+      margin: 0 0 7px
+    }
+
+    .plant-choice-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 17px
+    }
+
+    .plant-choice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #a99be955;
+      border-radius: 15px;
+      background: #ffffff0c;
+      color: #fff;
+      text-align: left
+    }
+
+    .plant-choice .choice-emoji {
+      font-size: 1.8rem
+    }
+
+    .plant-choice small {
+      display: block;
+      color: #c5c8e8;
+      margin-top: 3px
+    }
+
+    .picker-close {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #ffffff44;
+      border-radius: 14px;
+      background: transparent;
+      color: #eee
+    }
+
+    .card-reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #090d20e8;
+      backdrop-filter: blur(10px)
+    }
+
+    .card-reveal.open {
+      display: flex
+    }
+
+    .reveal-inner {
+      width: min(340px, 90vw);
+      text-align: center;
+      animation: revealPop .65s cubic-bezier(.2, .9, .25, 1) both
+    }
+
+    .reveal-inner .photo-card {
+      padding: 10px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px #fff0a9, 0 0 75px #c7a2ffb5
+    }
+
+    .reveal-inner .photo-card img {
+      aspect-ratio: 3/4
+    }
+
+    .reveal-title {
+      color: #fff1bd;
+      font: 500 1.5rem 'Playfair Display';
+      margin: 14px 0 5px
+    }
+
+    .reveal-sub {
+      color: #d9dffb;
+      font-size: .9rem
+    }
+
+    @keyframes revealPop {
+      from {
+        transform: scale(.55) rotate(-8deg);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .game-toast {
+      position: sticky;
+      bottom: 8px;
+      margin: 12px auto 0;
+      width: fit-content;
+      max-width: 100%;
+      padding: 9px 14px;
+      border-radius: 99px;
+      background: #f6e7ff;
+      color: #44365f;
+      font-size: .82rem;
+      font-weight: 700;
+      box-shadow: 0 5px 20px #0003;
+      display: none
+    }
+
+    .game-toast.show {
+      display: block
+    }
+
+
+
+    @media (max-width:700px) {
+      #game .plot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #game .plot {
+        min-height: 118px;
+      }
+
+      #game .shop-row {
+        grid-template-columns: 1fr;
+      }
+
+      #game .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #game .game-top {
+        align-items: flex-start;
+      }
+
+      #game .wallet {
+        width: 100%;
+      }
+
+      #game .pet-stage {
+        min-height: 270px;
+      }
+    }
+
+    /* Cosmic Valley mobile refinements: preserve the source theme while preventing clipping. */
+    @media (max-width: 700px) {
+      #game .cosmic-shell {
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      #game .game-tabs {
+        gap: 7px;
+      }
+
+      #game .game-tab {
+        flex: 1 1 auto;
+        min-height: 42px;
+        padding: 10px 11px;
+      }
+
+      #game .plot {
+        min-width: 0;
+      }
+
+      #game .pet-speech {
+        max-width: calc(100% - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+
+      #game .quest {
+        align-items: flex-start;
+      }
+
+      #game .quest button {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #game .wallet span {
+        font-size: .78rem;
+        padding: 7px 9px;
+      }
+
+      #game .plot-grid {
+        gap: 7px;
+      }
+
+      #game .plot {
+        padding: 8px;
+      }
+
+      #game .game-tab {
+        font-size: .78rem;
+      }
+
+      #game .pet-actions button {
+        min-width: 0;
+      }
+    }
+
+    #game button {
+      touch-action: manipulation;
+    }
+
+    #game img {
+      max-width: 100%;
+    }
   </style>
 </head>
 
@@ -1254,6 +2466,7 @@
       <h1>For Someone<br><em>Special</em> 💗</h1>
       <p>A tiny album filled with little things worth keeping. I hope this makes you smile, even just a little.</p>
       <button class="pill" id="openAlbum">Open my album ♡</button>
+      <button class="pill" id="enterCosmicValley" type="button" style="margin-left:8px">Enter Cosmic Valley 🌱</button>
       <p class="small-note">a little bit of blue, a touch of pink, and lots of affection</p>
     </div>
   </header>
@@ -1313,22 +2526,97 @@
 
     <section id="game" class="screen" data-step="3">
       <div class="section-head">
-        <div class="kicker">a tiny love game</div>
-        <h2>Catch the Love! 💞</h2>
-
+        <div class="kicker">your little universe</div>
+        <h2>Cosmic Valley ✦</h2>
+        <p>Grow a little farm, raise your tiny dinosaur, and collect precious memories.</p>
       </div>
-      <div class="game-card">
-        <h3>Catch 5 little hearts</h3>
-        <p>Tekan tombol mulai, lalu tap hati yang muncul sebelum menghilang. Kumpulkan 5 hati untuk membuka pesan
-          rahasia!</p>
-        <div class="game-stats">
-          <div class="stat">Hearts: <b id="score">0</b> / 5</div>
-          <div class="stat">Time: <b id="time">20</b>s</div>
+      <div class="cosmic-shell">
+        <div class="game-top">
+          <div class="game-brand">
+            <h3>🌙 Cosmic Valley</h3><small id="levelLabel">Valley Keeper · Level 1</small>
+          </div>
+          <div class="wallet"><span>🪙 <b id="coinCount">120</b></span><span>✨ <b id="xpCount">0</b> XP</span><span>🌱
+              <b id="seedCount">3</b> seeds</span></div>
         </div>
-        <button class="pill" id="startGame">Start the game ♡</button>
-        <div class="playfield" id="playfield" aria-label="Area permainan"></div>
-        <div class="game-message" id="gameMessage">Katanya ada sesuatu setelah kamu menang ✨</div>
+        <div class="game-tabs"><button class="game-tab active" data-tab="farm">🌿 Farm</button><button class="game-tab"
+            data-tab="pet">🦕 Dino</button><button class="game-tab" data-tab="collection">💎 Photo cards <b
+              id="cardCount">0</b></button><button class="game-tab" data-tab="quests">📜 Quests</button></div>
+
+        <div class="game-panel active" id="panel-farm">
+          <div class="panel-title">
+            <h3>Moonlight Farm</h3><span class="muted">Plant · Water · Harvest · Sell</span>
+          </div>
+          <div class="seed-inventory" role="status" aria-live="polite"><span class="seed-inventory-icon">🌱</span><span
+              class="seed-inventory-copy"><strong>Seed bag</strong><small id="seedInventoryHint">Ready to
+                plant</small></span><strong class="seed-inventory-count" id="farmSeedCount">🫐 3 · 🥕 0 · 🌷 0</strong>
+          </div>
+          <div class="farm-scene">
+            <div class="farm-sky"></div>
+            <div class="plot-grid" id="plotGrid"></div>
+          </div>
+          <div class="panel-title" style="margin-top:18px">
+            <h3>Seed Market</h3><span class="muted">Choose what to grow</span>
+          </div>
+          <div class="shop-row" id="seedShop"></div>
+          <div class="inventory-bar"><span id="produceInventory">Harvest basket: empty</span><button class="action-btn"
+              id="sellProduce">Sell harvest</button></div>
+          <p class="muted" style="margin:12px 2px 0">Crops grow in real time, even while you're away. Watering helps
+            them grow faster. Harvesting gives produce and XP; coins come from selling produce or completing quests.</p>
+        </div>
+
+        <div class="game-panel" id="panel-pet">
+          <div class="panel-title">
+            <h3>Dino Sanctuary</h3><span class="muted">Care makes your dino grow</span>
+          </div>
+          <div class="pet-stage">
+            <div class="pet-stars"></div>
+            <div class="pet-moon">☾</div>
+            <div class="pet-speech" id="petSpeech">Hello, best friend! ♡</div>
+            <div class="dino-walker" id="dinoWalker">🦖</div>
+            <div class="pet-ground"></div>
+          </div>
+          <div class="pet-info">
+            <div><strong id="dinoStage">Tiny Hatchling</strong>
+              <div class="muted" id="dinoLevel">Growth level 1</div>
+            </div>
+            <div><strong>Growth</strong>
+              <div class="meter" style="width:150px"><i id="dinoMeter" style="width:0%"></i></div><small class="muted"
+                id="dinoProgress">0 / 100 care XP</small>
+            </div>
+          </div>
+          <div class="pet-info">
+            <div style="flex:1"><span class="muted">🍓 Hunger</span>
+              <div class="meter"><i id="hungerMeter" style="width:75%"></i></div>
+            </div>
+            <div style="flex:1"><span class="muted">💖 Happiness</span>
+              <div class="meter"><i id="happyMeter" style="width:75%"></i></div>
+            </div>
+          </div>
+          <div class="pet-actions"><button class="action-btn" id="feedDino">🍓 Feed · 8 coins</button><button
+              class="action-btn" id="playDino">🎾 Play together</button><button class="action-btn secondary"
+              id="restDino">🌙 Let it rest</button></div>
+          <p class="muted" style="margin:12px 2px 0">Each growth stage changes your dino's size dramatically: Hatchling
+            → Baby → Juvenile → Adult → Ancient Giant. Care XP is saved automatically.</p>
+        </div>
+
+        <div class="game-panel" id="panel-collection">
+          <div class="panel-title">
+            <h3>Memory Gallery</h3><span class="muted">Every card is LEGENDARY ✨</span>
+          </div>
+          <p class="muted">Harvesting has a chance to reveal one of the five photo memories. Every photo is legendary,
+            with its own glowing frame design. Duplicate cards add to your collection count.</p>
+          <div class="collection-grid" id="collectionGrid"></div>
+        </div>
+
+        <div class="game-panel" id="panel-quests">
+          <div class="panel-title">
+            <h3>Valley Journal</h3><span class="muted">Earn coins and XP through activities</span>
+          </div>
+          <div class="quest-list" id="questList"></div>
+        </div>
+        <div class="game-toast" id="gameToast" role="status"></div>
       </div>
+      <div class="screen-action"><button class="pill" data-go="0">Back to the beginning ↺</button></div>
     </section>
 
     <section id="message" class="screen" data-step="4">
@@ -1365,6 +2653,17 @@
     </div>
   </div>
 
+  <div class="card-reveal" id="cardReveal">
+    <div class="reveal-inner" id="revealInner"></div>
+  </div>\n<div class="plant-picker" id="plantPicker" role="dialog" aria-modal="true">
+    <div class="plant-picker-box">
+      <h3>Choose a seed 🌱</h3>
+      <p class="muted">Choose which little plant you want to grow.</p>
+      <div class="plant-choice-list" id="plantChoiceList"></div><button class="picker-close" id="closePlantPicker">Maybe
+        later</button>
+    </div>
+  </div>\n<audio id="cardDropSfx" src="assets/sfx1.mp3" preload="auto"></audio>
+
   <script>
     const photoFiles = ['assets/foto1.jpg', 'assets/foto2.jpg', 'assets/foto3.jpg', 'assets/foto4.jpg', 'assets/foto5.jpg'];
     const modal = document.getElementById('modal'), modalImage = document.getElementById('modalImage'), modalCount = document.getElementById('modalCount');
@@ -1377,7 +2676,8 @@
     document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1));
     modal.addEventListener('click', e => { if (e.target === modal) closePhoto() });
     document.addEventListener('keydown', e => { if (!modal.classList.contains('open')) return; if (e.key === 'Escape') closePhoto(); if (e.key === 'ArrowLeft') showPhoto(currentPhoto - 1); if (e.key === 'ArrowRight') showPhoto(currentPhoto + 1) });
-    document.getElementById('openAlbum').addEventListener('click', () => { showStep(1); playMusic() });
+    document.getElementById('openAlbum').addEventListener('click', () => showStep(1));
+    document.getElementById('enterCosmicValley').addEventListener('click', () => showStep(3));
 
     // Try autoplay when the page opens. Some browsers block autoplay with sound.
     const music = document.getElementById('bgMusic'), musicToggle = document.getElementById('musicToggle'), musicLabel = document.getElementById('musicLabel');
@@ -1394,6 +2694,24 @@
       music.pause();
       musicToggle.classList.remove('playing');
       musicLabel.textContent = 'Play our song';
+    }
+
+    // Cosmic Valley uses its own soundtrack; every other screen uses the album song.
+    let activeMusicTrack = 'assets/song.mp3';
+    function setMusicForScreen(stepIndex) {
+      const nextTrack = stepIndex === 3 ? 'assets/song2.mp3' : 'assets/song.mp3';
+      if (activeMusicTrack === nextTrack) return;
+
+      const shouldResume = !music.paused;
+      activeMusicTrack = nextTrack;
+      music.src = nextTrack;
+      music.load();
+
+      if (shouldResume) playMusic();
+      else {
+        musicToggle.classList.remove('playing');
+        musicLabel.textContent = 'Play our song';
+      }
     }
 
     // Attempt immediately; if blocked, the first interaction anywhere starts the music.
@@ -1427,13 +2745,63 @@
     for (let i = 0; i < 7; i++) setTimeout(floatHeart, i * 900);
     setInterval(floatHeart, 2400);
 
-    // Tiny heart-catching game.
-    const field = document.getElementById('playfield'), scoreEl = document.getElementById('score'), timeEl = document.getElementById('time'), message = document.getElementById('gameMessage'), startBtn = document.getElementById('startGame');
-    let score = 0, timeLeft = 20, gameTimer = null, spawnTimer = null, playing = false;
-    function endGame(won) { playing = false; clearInterval(gameTimer); clearInterval(spawnTimer); field.innerHTML = ''; startBtn.textContent = 'Play again ♡'; if (won) { message.textContent = 'You did it! You caught all the love. Scroll down for your little note 💗'; showStep(4); } else { message.textContent = 'Aww, almost! Try again — those hearts are slippery 🩵'; } }
-    function spawnGameHeart() { if (!playing) return; const b = document.createElement('button'); b.className = 'game-heart'; b.type = 'button'; b.textContent = ['💗', '🩵', '♡', '💖'][Math.floor(Math.random() * 4)]; b.setAttribute('aria-label', 'Catch heart'); const maxX = Math.max(0, field.clientWidth - 48), maxY = Math.max(0, field.clientHeight - 48); b.style.left = Math.random() * maxX + 'px'; b.style.top = Math.random() * maxY + 'px'; b.addEventListener('click', () => { if (!playing) return; score++; scoreEl.textContent = score; b.remove(); if (score >= 5) endGame(true); else message.textContent = 'Yay! One more little heart ✨'; }); field.appendChild(b); setTimeout(() => b.remove(), 1150); }
-    function startGame() { clearInterval(gameTimer); clearInterval(spawnTimer); score = 0; timeLeft = 20; playing = true; scoreEl.textContent = score; timeEl.textContent = timeLeft; field.innerHTML = ''; message.textContent = 'Go go go! Catch those hearts!'; startBtn.textContent = 'Game in progress...'; spawnGameHeart(); spawnTimer = setInterval(spawnGameHeart, 650); gameTimer = setInterval(() => { timeLeft--; timeEl.textContent = timeLeft; if (timeLeft <= 0 && playing) endGame(false) }, 1000); }
-    startBtn.addEventListener('click', startGame);
+    /* COSMIC VALLEY: persistent farming, pet growth, quests and legendary photo-card collection */
+    (() => {
+      'use strict';
+      const KEY = 'cosmic_valley_save_v1';
+      const crops = [
+        { id: 'moonberry', name: 'Moonberry', emoji: '🫐', cost: 8, sell: 22, xp: 12, time: 45000 },
+        { id: 'starcarrot', name: 'Star Carrot', emoji: '🥕', cost: 12, sell: 34, xp: 17, time: 90000 },
+        { id: 'nebula', name: 'Nebula Bloom', emoji: '🌷', cost: 18, sell: 52, xp: 24, time: 150000 }
+      ];
+      const plotUnlocks = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      const blank = () => ({ coins: 120, xp: 0, level: 1, seeds: { moonberry: 3, starcarrot: 0, nebula: 0 }, produce: {}, plots: Array.from({ length: 9 }, (_, i) => ({ unlocked: i === 0, crop: null, plantedAt: 0, wateredAt: 0 })), pet: { careXp: 0, hunger: 75, happy: 75, lastCare: Date.now() }, cards: {}, stats: { harvests: 0, sales: 0, care: 0, planted: 0 }, claimed: {}, lastSeen: Date.now() });
+      let state = load();
+      function load() { try { const raw = JSON.parse(localStorage.getItem(KEY)); if (!raw) return blank(); const base = blank(); const seeds = typeof raw.seeds === 'number' ? { moonberry: raw.seeds, starcarrot: 0, nebula: 0 } : { ...base.seeds, ...(raw.seeds || {}) }; return { ...base, ...raw, seeds, pet: { ...base.pet, ...raw.pet }, stats: { ...base.stats, ...raw.stats }, plots: base.plots.map((p, i) => ({ ...p, ...(raw.plots?.[i] || {}) })), produce: raw.produce || {}, cards: raw.cards || {}, claimed: raw.claimed || {} } } catch (e) { return blank() } }
+      function save() { state.lastSeen = Date.now(); localStorage.setItem(KEY, JSON.stringify(state)) }
+      function levelFor(xp) { return Math.floor(xp / 100) + 1 }
+      function seedCount(id) { return id ? Math.max(0, Number(state.seeds[id]) || 0) : crops.reduce((sum, c) => sum + Math.max(0, Number(state.seeds[c.id]) || 0), 0) }
+      function addSeeds(id, amount) { state.seeds[id] = (Number(state.seeds[id]) || 0) + amount }
+      function addXp(n) { state.xp += n; const old = state.level; state.level = levelFor(state.xp); if (state.level > old) { for (let l = old + 1; l <= state.level; l++) { state.coins += 25; addSeeds('moonberry', 2); toast(`Level ${l}! +25 coins and +2 Moonberry seeds 🫐`) } unlockPlots() } }
+      function unlockPlots() { state.plots.forEach((p, i) => { if (i === 0) return; const needed = plotUnlocks[i]; if (state.level >= needed) p.unlocked = true }) }
+      function toast(msg) { const el = document.getElementById('gameToast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 3000) }
+      function fmtTime(ms) { if (ms <= 0) return 'Ready!'; const s = Math.ceil(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s` }
+      function cropById(id) { return crops.find(c => c.id === id) }
+      function growth(plot) { if (!plot.crop) return 0; const c = cropById(plot.crop); const elapsed = Math.max(0, Date.now() - plot.plantedAt); const bonus = plot.wateredAt >= plot.plantedAt ? 0.20 : 0; return Math.min(1, elapsed / (c.time * (1 - bonus))) }
+      function plotMarkup(p, i) {
+        if (!p.unlocked) return `<div class="plot locked"><div style="font-size:1.5rem">🔒</div><strong>Plot ${i + 1}</strong><small>Unlock at Level ${plotUnlocks[i]}</small></div>`;
+        if (!p.crop) return `<div class="plot"><div class="plot-top"><span>Plot ${i + 1}</span><span>🌱 Empty</span></div><div class="crop-emoji">🟫</div><div class="crop-name">Ready for planting</div><button data-plant="${i}" ${seedCount() < 1 ? 'disabled title="Buy seeds from Seed Market first"' : ''}>${seedCount() < 1 ? 'No seeds available' : 'Choose seed'}</button></div>`;
+        const c = cropById(p.crop), g = growth(p), ready = g >= 1, stage = g < .25 ? '🌱' : g < .65 ? '🌿' : g < 1 ? '🌳' : c.emoji;
+        return `<div class="plot ${ready ? 'ready' : ''}"><div class="plot-top"><span>Plot ${i + 1}</span><span>${ready ? '✨ Ready' : 'Growing'}</span></div><div class="crop-emoji">${stage}</div><div class="crop-name">${c.name} · ${Math.floor(g * 100)}%</div><div class="grow-track"><i style="width:${g * 100}%"></i></div>${ready ? `<button data-harvest="${i}">Harvest ✨</button>` : `<button data-water="${i}" ${p.wateredAt >= p.plantedAt ? 'disabled' : ''}>${p.wateredAt >= p.plantedAt ? 'Watered 💧' : 'Water · speed +20%'}</button><small style="text-align:center">${fmtTime(c.time * (1 - (p.wateredAt >= p.plantedAt ? .20 : 0)) - (Date.now() - p.plantedAt))}</small>`}</div>`
+      }
+      function renderFarm() { unlockPlots(); document.getElementById('plotGrid').innerHTML = state.plots.map(plotMarkup).join(''); document.getElementById('farmSeedCount').textContent = crops.map(c => `${c.emoji} ${seedCount(c.id)}`).join(' · '); document.getElementById('seedInventoryHint').textContent = seedCount() > 0 ? 'Each crop uses its own matching seed' : 'Out of seeds · buy more in Seed Market'; document.querySelector('.seed-inventory').classList.toggle('empty', seedCount() < 1); document.getElementById('seedShop').innerHTML = crops.map(c => `<div class="shop-item"><div class="seed">${c.emoji}</div><strong>${c.name}</strong><small>${c.time / 1000 < 60 ? c.time / 1000 + ' sec' : Math.round(c.time / 60000) + ' min'} · Sell ${c.sell} coins · Owned: ${seedCount(c.id)}</small><button data-buy="${c.id}" ${state.coins < c.cost ? 'disabled title="Not enough coins"' : ''}>Buy seed · ${c.cost} 🪙</button></div>`).join(''); document.getElementById('produceInventory').textContent = 'Harvest basket: ' + (Object.entries(state.produce).filter(x => x[1] > 0).map(([id, n]) => `${cropById(id).emoji} ${cropById(id).name} ×${n}`).join(' · ') || 'empty'); document.getElementById('sellProduce').disabled = !Object.values(state.produce).some(n => n > 0) }
+      function renderPet() { const p = state.pet; const stages = [{ name: 'Tiny Hatchling', min: 0, size: '2.3rem' }, { name: 'Baby Dino', min: 40, size: '3.7rem' }, { name: 'Juvenile Dino', min: 110, size: '5.2rem' }, { name: 'Adult Guardian', min: 230, size: '7rem' }, { name: 'Ancient Giant', min: 400, size: '9rem' }]; let stage = stages.filter(s => p.careXp >= s.min).at(-1); const next = stages.find(s => s.min > p.careXp); const progress = next ? ((p.careXp - stage.min) / (next.min - stage.min)) * 100 : 100; document.getElementById('dinoStage').textContent = stage.name; document.getElementById('dinoLevel').textContent = `Growth level ${stages.indexOf(stage) + 1} · ${p.careXp} care XP`; document.getElementById('dinoMeter').style.width = progress + '%'; document.getElementById('dinoProgress').textContent = next ? `${p.careXp - stage.min} / ${next.min - stage.min} to next stage` : 'Fully grown · Ancient Giant'; const d = document.getElementById('dinoWalker'); d.style.setProperty('--dino-size', stage.size); d.style.fontSize = stage.size; document.getElementById('hungerMeter').style.width = p.hunger + '%'; document.getElementById('happyMeter').style.width = p.happy + '%'; document.getElementById('feedDino').disabled = state.coins < 8; document.getElementById('petSpeech').textContent = p.hunger < 30 ? 'I am hungry… 🍓' : p.happy < 30 ? 'Play with me? 🥺' : 'I love our little valley! ♡' }
+      function renderCards() { const grid = document.getElementById('collectionGrid'); const total = Object.values(state.cards).reduce((a, b) => a + b, 0); document.getElementById('cardCount').textContent = total; grid.innerHTML = photoFiles.map((src, i) => { const count = state.cards[i] || 0; const artwork = count ? `<img src="${src}" alt="Legendary memory card ${i + 1}">` : `<div class="card-unknown" aria-label="Belum ditemukan">?</div>`; return `<button class="card-tile ${count ? 'is-discovered' : 'is-unknown'}" data-card="${i}" ${count ? '' : 'disabled aria-disabled="true"'}><div class="photo-card">${artwork}</div><div class="card-name">Memory ${String(i + 1).padStart(2, '0')}</div><div class="card-rarity">${count ? 'LEGENDARY · ×' + count : 'NOT DISCOVERED'}</div></button>` }).join('') }
+      const questDefs = [{ id: 'plant3', name: 'Little Gardener', desc: 'Plant 3 crops', target: 3, reward: 35, xp: 20, stat: 'planted' }, { id: 'harvest3', name: 'First Harvests', desc: 'Harvest 3 crops', target: 3, reward: 45, xp: 25, stat: 'harvests' }, { id: 'sell2', name: 'Market Day', desc: 'Sell produce 2 times', target: 2, reward: 40, xp: 20, stat: 'sales' }, { id: 'care3', name: 'Best Dino Friend', desc: 'Care for your dino 3 times', target: 3, reward: 35, xp: 25, stat: 'care' }];
+      function renderQuests() { document.getElementById('questList').innerHTML = questDefs.map(q => { const done = state.stats[q.stat] >= q.target, claimed = !!state.claimed[q.id]; return `<div class="quest"><div><strong>${q.name}</strong><small>${q.desc} · ${Math.min(state.stats[q.stat], q.target)}/${q.target}</small></div><button data-quest="${q.id}" ${!done || claimed ? 'disabled' : ''}>${claimed ? 'Claimed ✓' : `Claim +${q.reward} 🪙`}</button></div>` }).join('') }
+      function renderAll() { document.getElementById('coinCount').textContent = state.coins; document.getElementById('xpCount').textContent = state.xp; document.getElementById('seedCount').textContent = seedCount(); document.getElementById('levelLabel').textContent = `Valley Keeper · Level ${state.level}`; renderFarm(); renderPet(); renderCards(); renderQuests(); save() }
+      function revealCard() { const i = Math.floor(Math.random() * photoFiles.length); state.cards[i] = (state.cards[i] || 0) + 1; const sfx = document.getElementById('cardDropSfx'); if (sfx) { try { sfx.currentTime = 0; const play = sfx.play(); if (play && play.catch) play.catch(() => { }) } catch (e) { } } const box = document.getElementById('cardReveal'), inner = document.getElementById('revealInner'); inner.innerHTML = `<div class="photo-card"><img src="${photoFiles[i]}" alt="Legendary photo card"></div><div class="reveal-title">LEGENDARY MEMORY ✨</div><div class="reveal-sub">You discovered Memory ${i + 1}! ${state.cards[i] > 1 ? 'Duplicate · collection count +1' : 'A new precious memory has joined your gallery.'}</div><button class="pill" id="closeReveal" style="margin-top:18px">Beautiful! ♡</button>`; box.classList.add('open'); document.getElementById('closeReveal').onclick = () => box.classList.remove('open'); renderCards() }
+      document.getElementById('cardReveal').addEventListener('click', e => { if (e.target.id === 'cardReveal') e.currentTarget.classList.remove('open') });
+      document.querySelectorAll('.game-tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.game-tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.game-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab)) }));
+      let pendingPlantIndex = null;
+      function openPlantPicker(idx) { if (seedCount() < 1) { toast('No seeds left. Buy seeds from Seed Market.'); return } pendingPlantIndex = idx; document.getElementById('plantChoiceList').innerHTML = crops.map(c => { const owned = seedCount(c.id); return `<button class="plant-choice" data-choose-crop="${c.id}" ${owned < 1 ? 'disabled title="You do not own this seed"' : ''}><span class="choice-emoji">${c.emoji}</span><span><strong>${c.name}</strong><small>${owned} seed(s) owned · Grow ${Math.round(c.time / 1000)} sec · Sell for ${c.sell} coins · +${c.xp} XP</small></span></button>` }).join(''); document.getElementById('plantPicker').classList.add('open') }
+      function closePlantPicker() { document.getElementById('plantPicker').classList.remove('open'); pendingPlantIndex = null }
+      document.getElementById('closePlantPicker').addEventListener('click', closePlantPicker);
+      document.getElementById('plantPicker').addEventListener('click', e => { if (e.target.id === 'plantPicker') closePlantPicker(); const choice = e.target.closest('[data-choose-crop]'); if (!choice || pendingPlantIndex === null) return; const c = cropById(choice.dataset.chooseCrop), idx = pendingPlantIndex; if (!c || seedCount(c.id) < 1) { if (c) toast(`You need a ${c.name} seed to plant this crop.`); return } state.seeds[c.id]--; state.plots[idx] = { ...state.plots[idx], crop: c.id, plantedAt: Date.now(), wateredAt: 0 }; state.stats.planted++; addXp(2); closePlantPicker(); toast(`${c.name} planted! It will grow over time 🌱`); renderAll() });
+      document.getElementById('plotGrid').addEventListener('click', e => { const plant = e.target.closest('[data-plant]'), water = e.target.closest('[data-water]'), harvest = e.target.closest('[data-harvest]'); if (plant) { openPlantPicker(+plant.dataset.plant) } if (water) { const p = state.plots[+water.dataset.water]; if (p.wateredAt < p.plantedAt) { p.wateredAt = Date.now(); toast('Watered! Growth time reduced by 20% 💧'); renderAll() } } if (harvest) { const p = state.plots[+harvest.dataset.harvest], c = cropById(p.crop); if (!c || growth(p) < 1) return; state.produce[c.id] = (state.produce[c.id] || 0) + 1; state.stats.harvests++; addXp(c.xp); p.crop = null; p.plantedAt = 0; p.wateredAt = 0; toast(`Harvested ${c.name}! +${c.xp} XP. A memory card might appear…`); if (Math.random() < .32) revealCard(); renderAll() } });
+      document.getElementById('seedShop').addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; const c = cropById(b.dataset.buy); if (state.coins < c.cost) { toast('Not enough coins. Sell your harvest first!'); return } state.coins -= c.cost; addSeeds(c.id, 1); toast(`${c.name} seed added to your seed bag.`); renderAll() });
+      document.getElementById('sellProduce').addEventListener('click', () => { let earned = 0, items = 0; for (const [id, n] of Object.entries(state.produce)) { const c = cropById(id); earned += c.sell * n; items += n; state.produce[id] = 0 } if (!items) return; state.coins += earned; state.stats.sales++; addXp(items * 5); toast(`Sold ${items} harvest item(s) for ${earned} coins! 🪙`); renderAll() });
+      document.getElementById('feedDino').addEventListener('click', () => { if (state.coins < 8) { toast('Need 8 coins to feed your dino.'); return } state.coins -= 8; state.pet.hunger = Math.min(100, state.pet.hunger + 30); state.pet.careXp += 12; state.pet.happy = Math.min(100, state.pet.happy + 5); state.stats.care++; addXp(5); toast('Yum! Your dino grew a little stronger 🍓'); renderAll() });
+      document.getElementById('playDino').addEventListener('click', () => { state.pet.happy = Math.min(100, state.pet.happy + 25); state.pet.hunger = Math.max(0, state.pet.hunger - 5); state.pet.careXp += 15; state.stats.care++; addXp(6); toast('A lovely playtime! +15 Dino care XP 🎾'); renderAll() });
+      document.getElementById('restDino').addEventListener('click', () => { state.pet.happy = Math.min(100, state.pet.happy + 8); state.pet.hunger = Math.max(0, state.pet.hunger - 3); state.pet.careXp += 5; state.stats.care++; addXp(3); document.getElementById('dinoWalker').classList.add('sleep'); setTimeout(() => document.getElementById('dinoWalker').classList.remove('sleep'), 2500); toast('Your dino is having a peaceful rest 🌙'); renderAll() });
+      document.getElementById('questList').addEventListener('click', e => { const b = e.target.closest('[data-quest]'); if (!b) return; const q = questDefs.find(x => x.id === b.dataset.quest); if (!q || state.claimed[q.id] || state.stats[q.stat] < q.target) return; state.claimed[q.id] = true; state.coins += q.reward; addXp(q.xp); toast(`Quest complete! +${q.reward} coins and +${q.xp} XP ✨`); renderAll() });
+      function applyAwayTime() { const now = Date.now(), elapsed = Math.max(0, now - (state.lastSeen || now)); state.pet.hunger = Math.max(0, state.pet.hunger - Math.floor(elapsed / 3600000) * 3); state.pet.happy = Math.max(0, state.pet.happy - Math.floor(elapsed / 5400000) * 2); state.plots.forEach(p => { if (p.crop && p.wateredAt >= p.plantedAt) {/* watered crops already have accelerated wall-clock growth */ } }); state.lastSeen = now; unlockPlots() }
+      applyAwayTime(); renderAll();
+      setInterval(() => { renderFarm(); renderPet(); save() }, 1000);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { applyAwayTime(); renderAll() } });
+      window.addEventListener('beforeunload', save);
+    })();
+
 
     // Keep video playback mutually exclusive.
     document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(other => { if (other !== v) other.pause() })));
@@ -1454,6 +2822,7 @@
     function showStep(index) {
       activeStep = Math.max(0, Math.min(guidedScreens.length - 1, index));
       guidedScreens.forEach((screen, i) => screen.classList.toggle('active', i === activeStep));
+      if (typeof setMusicForScreen === 'function') setMusicForScreen(activeStep);
       document.querySelectorAll('#stepDots span').forEach((dot, i) => {
         dot.classList.toggle('current', i === activeStep);
       });
