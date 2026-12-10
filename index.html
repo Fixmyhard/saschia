@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b8d9f3">
+  <title>For Someone Special ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+    :root {
+      --navy: #345b7d;
+      --blue: #a9d0ef;
+      --blue2: #d9edfc;
+      --pink: #f4bfd2;
+      --pink2: #ffe6ef;
+      --text: #425c73;
+      --muted: #6f879c;
+      --white: #fff
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: linear-gradient(155deg, #9fc9eb 0%, #c7e2f6 30%, #e5effb 58%, #f8e7ef 100%);
+      overflow-x: hidden
+    }
+
+    button {
+      font: inherit
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 12% 15%, #fce5ef99, transparent 35%), radial-gradient(ellipse at 90% 48%, #ffffff80, transparent 32%), linear-gradient(160deg, #9fc8e9, #d9eafa 55%, #f8e6ef)
+    }
+
+    .wave {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .68
+    }
+
+    .wave.top {
+      top: 0;
+      transform: rotate(180deg)
+    }
+
+    .wave.bottom {
+      bottom: -2px
+    }
+
+    .wave svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: .34;
+      z-index: -1;
+      pointer-events: none;
+      background: #fff
+    }
+
+    .glow.one {
+      top: 22%;
+      left: -150px
+    }
+
+    .glow.two {
+      right: -160px;
+      top: 58%;
+      background: #ffdce9
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0
+    }
+
+    .float-heart {
+      position: absolute;
+      bottom: -30px;
+      color: #fff4fa;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      text-shadow: 0 2px 12px #6f9fc766
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0
+      }
+    }
+
+    .wrap {
+      width: min(1080px, 91%);
+      margin: auto;
+      position: relative;
+      z-index: 1
+    }
+
+    .hero {
+      min-height: 96svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 70px 12px 110px;
+      position: relative
+    }
+
+    .hero-card {
+      width: min(700px, 100%);
+      padding: clamp(30px, 6vw, 68px) clamp(22px, 5vw, 58px);
+      border: 1px solid #ffffffb8;
+      border-radius: 34px;
+      background: linear-gradient(140deg, #ffffffb8, #fceaf2a8);
+      box-shadow: 0 24px 75px #426b8b35;
+      backdrop-filter: blur(18px);
+      position: relative
+    }
+
+    .kicker {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-weight: 700;
+      color: #6889a5
+    }
+
+    h1,
+    h2,
+    .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 5.7rem);
+      line-height: 1.02;
+      margin: 18px 0;
+      color: #41698a
+    }
+
+    h1 em {
+      color: #d88eae;
+      font-weight: 500
+    }
+
+    .hero p {
+      max-width: 450px;
+      margin: 0 auto;
+      color: #607d96;
+      line-height: 1.85
+    }
+
+    .pill {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      background: linear-gradient(105deg, #f6c7d9, #c3e0f7);
+      color: #496780;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px #608bb13b;
+      transition: .25s
+    }
+
+    .pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px #608bb155
+    }
+
+    .hero .pill {
+      margin-top: 27px
+    }
+
+    .small-note {
+      font-size: .78rem;
+      margin-top: 15px !important;
+      color: #8095a8 !important
+    }
+
+    .decor {
+      position: absolute;
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
+      animation: bob 3.5s ease-in-out infinite
+    }
+
+    .d1 {
+      left: 8%;
+      top: 17%
+    }
+
+    .d2 {
+      right: 8%;
+      top: 25%;
+      animation-delay: .8s
+    }
+
+    .d3 {
+      left: 13%;
+      bottom: 18%;
+      animation-delay: 1.2s
+    }
+
+    .d4 {
+      right: 12%;
+      bottom: 15%;
+      animation-delay: .4s
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-13px) rotate(8deg)
+      }
+    }
+
+    section {
+      padding: 76px 0
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 10px 0;
+      color: #41698a
+    }
+
+    .section-head p {
+      margin: 0;
+      color: #6f879c;
+      line-height: 1.7
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 22px;
+      align-items: center
+    }
+
+    .polaroid {
+      grid-column: span 2;
+      border: 0;
+      text-align: initial;
+      background: #fff;
+      padding: 11px 11px 17px;
+      border-radius: 7px;
+      box-shadow: 0 14px 35px #476d8b2b;
+      cursor: pointer;
+      position: relative;
+      transition: .25s
+    }
+
+    .polaroid:nth-child(1) {
+      transform: rotate(-3deg)
+    }
+
+    .polaroid:nth-child(2) {
+      transform: rotate(2.5deg);
+      margin-top: 28px
+    }
+
+    .polaroid:nth-child(3) {
+      transform: rotate(-1deg)
+    }
+
+    .polaroid:nth-child(4) {
+      grid-column: 2/span 2;
+      transform: rotate(2deg);
+      margin-top: 12px
+    }
+
+    .polaroid:nth-child(5) {
+      grid-column: 4/span 2;
+      transform: rotate(-2deg);
+      margin-top: 35px
+    }
+
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(0) scale(1.025) !important
+    }
+
+    .photo {
+      width: 100%;
+      aspect-ratio: 4/4.5;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #d9edfc, #ffe5ef);
+      color: #6587a3
+    }
+
+    .caption {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin: 12px 0 0;
+      color: #6c8298
+    }
+
+    .tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-4deg);
+      width: 62px;
+      height: 19px;
+      background: #f5c8d9c9
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 850px;
+      margin: auto
+    }
+
+    .video-card,
+    .game-card {
+      padding: 14px;
+      border: 1px solid #ffffffc9;
+      border-radius: 24px;
+      background: #ffffffa8;
+      box-shadow: 0 14px 38px #476d8b20;
+      backdrop-filter: blur(10px)
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16/10;
+      display: block;
+      object-fit: cover;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d9edfc, #ffe5ef)
+    }
+
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 3px 2px
+    }
+
+    .video-meta strong {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: 1.1rem
+    }
+
+    .duration {
+      font-size: .75rem;
+      color: #67839b;
+      background: #e7f2fb;
+      padding: 6px 10px;
+      border-radius: 20px
+    }
+
+    .game-card {
+      max-width: 720px;
+      margin: auto;
+      text-align: center;
+      padding: clamp(20px, 4vw, 34px)
+    }
+
+    .game-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      margin: 4px 0 8px;
+      color: #41698a
+    }
+
+    .game-card p {
+      color: #6f879c;
+      line-height: 1.7;
+      margin: 0 auto 17px;
+      max-width: 480px
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 15px 0
+    }
+
+    .stat {
+      background: #e8f3fc;
+      border: 1px solid #fff;
+      border-radius: 15px;
+      padding: 9px 16px;
+      color: #587b99;
+      font-size: .88rem
+    }
+
+    .playfield {
+      height: 260px;
+      max-width: 560px;
+      margin: 18px auto 0;
+      border: 2px dashed #a8cde8;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #e5f3ffb8, #ffedf4b8);
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation
+    }
+
+    .game-heart {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      font-size: 30px;
+      cursor: pointer;
+      filter: drop-shadow(0 3px 4px #7796ae55);
+      animation: pop .25s ease-out
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.4)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    .game-message {
+      min-height: 25px;
+      color: #6687a2;
+      font-size: .9rem;
+      margin-top: 12px
+    }
+
+    .note {
+      max-width: 720px;
+      margin: auto;
+      text-align: center;
+      padding: clamp(30px, 6vw, 58px);
+      border-radius: 30px;
+      background: linear-gradient(130deg, #fff0f6e8, #e4f2fde8);
+      border: 1px solid #ffffffd9;
+      box-shadow: 0 18px 48px #476d8b20
+    }
+
+    .note h2 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      margin: 12px 0;
+      color: #41698a
+    }
+
+    .note p {
+      line-height: 1.9;
+      color: #6a8196;
+      margin: 0
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 12px 48px;
+      color: #66839b;
+      font-size: .8rem
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #ffffffc9;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: #ffffffd9;
+      color: #54738e;
+      box-shadow: 0 8px 25px #41698a30;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .music-toggle .disc {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f6c7d9, #c3e0f7)
+    }
+
+    .music-toggle.playing .disc {
+      animation: spin 3s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #20384edb;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px
+    }
+
+    .modal.open {
+      display: flex
+    }
+
+    .modal-inner {
+      position: relative;
+      max-width: min(900px, 95vw);
+      max-height: 90svh
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 82svh;
+      display: block;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 15px 50px #0005
+    }
+
+    .close,
+    .prev,
+    .next {
+      position: absolute;
+      border: 0;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      background: #fff;
+      color: #55728b;
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px #0002
+    }
+
+    .close {
+      right: -12px;
+      top: -14px
+    }
+
+    .prev {
+      left: -55px;
+      top: 50%;
+      transform: translateY(-50%)
+    }
+
+    .next {
+      right: -55px;
+      top: 50%;
+      transform: translateY(-50%)
+    }
+
+    .modal-count {
+      text-align: center;
+      color: white;
+      margin-top: 10px;
+      font-size: .85rem
+    }
+
+    @media(max-width:700px) {
+      .hero {
+        min-height: 90svh;
+        padding-bottom: 100px
+      }
+
+      .hero-card {
+        border-radius: 26px
+      }
+
+      .d1 {
+        left: 2%;
+        top: 10%
+      }
+
+      .d2 {
+        right: 2%;
+        top: 16%
+      }
+
+      .d3 {
+        left: 4%;
+        bottom: 12%
+      }
+
+      .d4 {
+        right: 4%;
+        bottom: 9%
+      }
+
+      section {
+        padding: 58px 0
+      }
+
+      .album {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 13px
+      }
+
+      .polaroid {
+        grid-column: span 1 !important;
+        margin: 0 !important
+      }
+
+      .polaroid:nth-child(odd) {
+        transform: rotate(-2deg)
+      }
+
+      .polaroid:nth-child(even) {
+        transform: rotate(2deg)
+      }
+
+      .videos {
+        grid-template-columns: 1fr;
+        max-width: 470px;
+        gap: 17px
+      }
+
+      .playfield {
+        height: 235px
+      }
+
+      .prev {
+        left: 7px
+      }
+
+      .next {
+        right: 7px
+      }
+
+      .close {
+        right: 5px;
+        top: 5px
+      }
+
+      .modal-inner {
+        width: 100%
+      }
+
+      .modal img {
+        max-height: 78svh;
+        margin: auto
+      }
+
+      .music-toggle {
+        right: 12px;
+        bottom: 12px;
+        font-size: .82rem
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+      }
+    }
+
+
+    /* ===== Guided screens + soft moving aurora ===== */
+    body {
+      min-height: 100svh;
+      background: #dceafa;
+      background-image:
+        radial-gradient(ellipse at 8% 12%, rgba(130, 185, 239, .62) 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 18%, rgba(244, 177, 210, .55) 0%, transparent 40%),
+        radial-gradient(ellipse at 75% 82%, rgba(172, 197, 244, .52) 0%, transparent 43%),
+        radial-gradient(ellipse at 18% 88%, rgba(255, 213, 230, .62) 0%, transparent 42%),
+        linear-gradient(135deg, #b9d7f2 0%, #dceafa 48%, #f7dce9 100%);
+      background-attachment: fixed;
+    }
+
+    .page-bg {
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 18% 22%, rgba(103, 174, 238, .44), transparent 38%),
+        radial-gradient(ellipse at 82% 28%, rgba(245, 160, 200, .42), transparent 39%),
+        radial-gradient(ellipse at 58% 88%, rgba(176, 194, 247, .42), transparent 42%),
+        linear-gradient(145deg, #b8d8f3, #e4eafa 52%, #f8e0eb);
+      background-size: 135% 135%;
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% {
+        background-position: 0% 0%;
+      }
+
+      50% {
+        background-position: 70% 35%;
+      }
+
+      100% {
+        background-position: 100% 80%;
+      }
+    }
+
+    .glow {
+      display: block;
+      z-index: -1;
+      opacity: .28;
+      filter: blur(68px);
+      animation: glowDrift 19s ease-in-out infinite alternate;
+    }
+
+    .glow.one {
+      background: #8fc6f5;
+    }
+
+    .glow.two {
+      background: #f5b8d2;
+      animation-delay: -8s;
+    }
+
+    @keyframes glowDrift {
+      from {
+        transform: translate3d(-12px, -8px, 0) scale(.92);
+      }
+
+      to {
+        transform: translate3d(38px, 26px, 0) scale(1.13);
+      }
+    }
+
+    .wave {
+      opacity: .34;
+    }
+
+    .hearts {
+      display: block !important;
+      z-index: 0;
+    }
+
+    .float-heart {
+      color: #fff8fc;
+      text-shadow: 0 3px 14px rgba(105, 145, 190, .48);
+      animation-name: floatUpDrift;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUpDrift {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(-12deg) scale(.7);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: .82;
+      }
+
+      55% {
+        transform: translate3d(34px, -55vh, 0) rotate(18deg) scale(1.08);
+        opacity: .75;
+      }
+
+      100% {
+        transform: translate3d(-24px, -112vh, 0) rotate(42deg) scale(.82);
+        opacity: 0;
+      }
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenAppear .65s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .hero.screen.active {
+      display: grid;
+    }
+
+    @keyframes screenAppear {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .hero {
+      min-height: 100svh;
+      padding: 70px 12px 105px;
+      isolation: isolate;
+    }
+
+    main.wrap {
+      width: min(1080px, 91%);
+      padding-bottom: 92px;
+    }
+
+    main.wrap>section.screen.active {
+      min-height: calc(100svh - 72px);
+      padding: 54px 0 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .hero-card,
+    .video-card,
+    .game-card,
+    .note {
+      box-shadow: 0 22px 65px rgba(62, 104, 150, .16);
+      border-color: rgba(255, 255, 255, .78);
+    }
+
+    .hero-card {
+      z-index: 2;
+      animation: heroCardFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes heroCardFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-9px) rotate(.25deg);
+      }
+    }
+
+    .hero-art {
+      position: absolute;
+      width: clamp(230px, 42vw, 390px);
+      aspect-ratio: 1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+      opacity: .72;
+    }
+
+    .art-orbit {
+      position: absolute;
+      inset: 8%;
+      border: 1.5px solid rgba(255, 255, 255, .7);
+      border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+      box-shadow: 0 0 35px rgba(255, 255, 255, .25), inset 0 0 28px rgba(255, 255, 255, .2);
+      animation: orbitMorph 13s ease-in-out infinite alternate, orbitSpin 28s linear infinite;
+    }
+
+    .orbit-two {
+      inset: 18% 3%;
+      border-color: rgba(222, 174, 211, .62);
+      transform: rotate(55deg);
+      animation-duration: 17s, 36s;
+      animation-direction: alternate, reverse;
+    }
+
+    @keyframes orbitMorph {
+      from {
+        border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+      }
+
+      to {
+        border-radius: 58% 42% 40% 60% / 42% 58% 44% 56%;
+      }
+    }
+
+    @keyframes orbitSpin {
+      to {
+        rotate: 360deg;
+      }
+    }
+
+    .art-core {
+      position: absolute;
+      inset: 31%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font: 600 clamp(3rem, 9vw, 5.5rem) 'Playfair Display', serif;
+      background: linear-gradient(145deg, rgba(133, 190, 235, .72), rgba(242, 174, 207, .76));
+      box-shadow: 0 15px 55px rgba(112, 145, 196, .28), inset 0 0 25px rgba(255, 255, 255, .45);
+      animation: corePulse 5s ease-in-out infinite;
+    }
+
+    .art-core i {
+      position: absolute;
+      right: 7%;
+      top: 4%;
+      font: normal 1.6rem sans-serif;
+      color: #fff5fb;
+      animation: starTurn 12s linear infinite;
+    }
+
+    @keyframes corePulse {
+
+      0%,
+      100% {
+        transform: scale(.96);
+        box-shadow: 0 15px 55px rgba(112, 145, 196, .24), inset 0 0 25px rgba(255, 255, 255, .45);
+      }
+
+      50% {
+        transform: scale(1.045);
+        box-shadow: 0 20px 70px rgba(203, 143, 190, .34), inset 0 0 32px rgba(255, 255, 255, .6);
+      }
+    }
+
+    @keyframes starTurn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .art-spark {
+      position: absolute;
+      color: #fff;
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      text-shadow: 0 3px 15px rgba(115, 150, 190, .35);
+      animation: sparkFloat 5s ease-in-out infinite;
+    }
+
+    .spark-a {
+      left: 9%;
+      top: 24%;
+    }
+
+    .spark-b {
+      right: 8%;
+      bottom: 21%;
+      animation-delay: -2.2s;
+    }
+
+    .spark-c {
+      right: 20%;
+      top: 8%;
+      animation-delay: -1s;
+    }
+
+    @keyframes sparkFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(.9);
+        opacity: .55;
+      }
+
+      50% {
+        transform: translateY(-13px) scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    .hero .decor {
+      animation: bob 4.8s ease-in-out infinite;
+      filter: drop-shadow(0 5px 12px rgba(130, 160, 195, .25));
+    }
+
+    .d2 {
+      animation-delay: -1.4s;
+    }
+
+    .d3 {
+      animation-delay: -2.6s;
+    }
+
+    .d4 {
+      animation-delay: -.8s;
+    }
+
+    .polaroid {
+      animation: photoFloat 6s ease-in-out infinite;
+      transform-origin: 50% 55%;
+      will-change: transform;
+    }
+
+    .polaroid:nth-child(2) {
+      animation-delay: -1.3s;
+    }
+
+    .polaroid:nth-child(3) {
+      animation-delay: -2.6s;
+    }
+
+    .polaroid:nth-child(4) {
+      animation-delay: -3.7s;
+    }
+
+    .polaroid:nth-child(5) {
+      animation-delay: -.7s;
+    }
+
+    @keyframes photoFloat {
+
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -9px;
+      }
+    }
+
+    .photo {
+      animation: photoDrift 12s ease-in-out infinite alternate;
+    }
+
+    .polaroid:nth-child(even) .photo {
+      animation-delay: -5s;
+    }
+
+    @keyframes photoDrift {
+      from {
+        transform: scale(1.015) translateX(-1%);
+      }
+
+      to {
+        transform: scale(1.09) translateX(1.2%);
+      }
+    }
+
+    .video-card {
+      transition: transform .45s ease, box-shadow .45s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 48px rgba(62, 104, 150, .2);
+    }
+
+    .game-card,
+    .note {
+      animation: softHover 7s ease-in-out infinite;
+    }
+
+    @keyframes softHover {
+
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -5px;
+      }
+    }
+
+    .screen-action {
+      display: flex;
+      justify-content: center;
+      margin: 26px auto 0;
+    }
+
+    .screen-action .pill {
+      min-width: 175px;
+    }
+
+    .step-nav {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: max(15px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 17px;
+      min-width: 94px;
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 10px 32px rgba(55, 91, 133, .17);
+      backdrop-filter: blur(18px);
+    }
+
+    .step-progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-progress strong {
+      display: none;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .step-dots span {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(115, 151, 187, .38);
+      transition: width .45s cubic-bezier(.2, .75, .25, 1), background .45s, transform .45s, box-shadow .45s;
+    }
+
+    .step-dots span.current {
+      width: 23px;
+      background: linear-gradient(90deg, #86bce9, #e9a9c8);
+      box-shadow: 0 0 12px rgba(210, 157, 199, .48);
+      transform: scale(1.05);
+    }
+
+    footer {
+      padding-bottom: 105px;
+    }
+
+    @media(max-width:700px) {
+      main.wrap>section.screen.active {
+        min-height: calc(100svh - 90px);
+        padding-top: 40px;
+      }
+
+      .hero {
+        padding-bottom: 100px;
+      }
+
+      .hero-art {
+        width: min(82vw, 340px);
+      }
+
+      .hero-card {
+        background: linear-gradient(140deg, rgba(255, 255, 255, .83), rgba(252, 234, 242, .78));
+      }
+
+      .album {
+        gap: 18px 13px;
+      }
+
+      .polaroid {
+        animation-duration: 7s;
+      }
+
+      .step-nav {
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .screen.active {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-bg"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="wave top"><svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#eaf5ff"
+        d="M0,160L60,149.3C120,139,240,117,360,122.7C480,128,600,160,720,165.3C840,171,960,149,1080,133.3C1200,117,1320,107,1380,101.3L1440,96L1440,0L0,0Z" />
+    </svg></div>
+  <div class="wave bottom"><svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#e7f3fd"
+        d="M0,224L60,208C120,192,240,160,360,165.3C480,171,600,213,720,224C840,235,960,213,1080,192C1200,171,1320,149,1380,138.7L1440,128L1440,320L0,320Z" />
+      <path fill="#fceaf1" opacity=".75"
+        d="M0,266L80,250C160,234,320,202,480,208C640,214,800,256,960,261.3C1120,267,1280,235,1360,218.7L1440,202L1440,320L0,320Z" />
+    </svg></div>
+  <div class="hearts" id="hearts"></div>
+  <audio id="bgMusic" src="assets/song.mp3" loop autoplay preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" type="button"><span class="disc">♫</span><span id="musicLabel">Play our
+      song</span></button>
+
+  <header class="hero screen active" data-step="0">
+    <span class="decor d1">♡</span><span class="decor d2">✧</span><span class="decor d3">💗</span><span
+      class="decor d4">🩵</span>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-orbit orbit-one"></div>
+      <div class="art-orbit orbit-two"></div>
+      <div class="art-core"><span>♡</span><i>✳</i></div>
+      <span class="art-spark spark-a">✧</span>
+      <span class="art-spark spark-b">♡</span>
+      <span class="art-spark spark-c">✦</span>
+    </div>
+    <div class="hero-card">
+      <div class="kicker">a little collection of moments</div>
+      <h1>For Someone<br><em>Special</em> 💗</h1>
+      <p>A tiny album filled with little things worth keeping. I hope this makes you smile, even just a little.</p>
+      <button class="pill" id="openAlbum">Open my album ♡</button>
+      <p class="small-note">a little bit of blue, a touch of pink, and lots of affection</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="memories" class="screen" data-step="1">
+      <div class="section-head">
+        <div class="kicker">the photo corner</div>
+        <h2>Little Moments ♡</h2>
+        <p>Some moments deserve their own little place.</p>
+      </div>
+      <div class="album">
+        <button class="polaroid" data-index="0"><span class="tape"></span><img class="photo" src="assets/foto1.jpg"
+            alt="Foto kenangan 1">
+          <div class="caption">a lovely person</div>
+        </button>
+        <button class="polaroid" data-index="1"><span class="tape"></span><img class="photo" src="assets/foto2.jpg"
+            alt="Foto kenangan 2">
+          <div class="caption">your beautiful lips</div>
+        </button>
+        <button class="polaroid" data-index="2"><span class="tape"></span><img class="photo" src="assets/foto3.jpg"
+            alt="Foto kenangan 3">
+          <div class="caption">one to remember</div>
+        </button>
+        <button class="polaroid" data-index="3"><span class="tape"></span><img class="photo" src="assets/foto4.jpg"
+            alt="Foto kenangan 4">
+          <div class="caption">just because ♡</div>
+        </button>
+        <button class="polaroid" data-index="4"><span class="tape"></span><img class="photo" src="assets/foto5.jpg"
+            alt="Foto kenangan 5">
+          <div class="caption">my cute person</div>
+        </button>
+      </div>
+      <div class="screen-action"><button class="pill" type="button" data-go="2">Next: little videos ♡</button></div>
+    </section>
+
+    <section id="videos" class="screen" data-step="2">
+      <div class="section-head">
+        <div class="kicker">moving memories</div>
+        <h2>A Few Seconds of You 🩵</h2>
+        <p>Little clips, lovely memories.</p>
+      </div>
+      <div class="videos">
+        <article class="video-card"><video controls playsinline preload="metadata">
+            <source src="assets/video1.mp4" type="video/mp4">Browser kamu tidak mendukung video.
+          </video>
+          <div class="video-meta"><strong>my favorite person 1</strong><span class="duration">00:04</span></div>
+        </article>
+        <article class="video-card"><video controls playsinline preload="metadata">
+            <source src="assets/video2.mp4" type="video/mp4">Browser kamu tidak mendukung video.
+          </video>
+          <div class="video-meta"><strong>my favorite person 2</strong><span class="duration">00:07</span></div>
+        </article>
+      </div>
+      <div class="screen-action"><button class="pill" type="button" data-go="3">Next: a little game ♡</button></div>
+    </section>
+
+    <section id="game" class="screen" data-step="3">
+      <div class="section-head">
+        <div class="kicker">a tiny love game</div>
+        <h2>Catch the Love! 💞</h2>
+
+      </div>
+      <div class="game-card">
+        <h3>Catch 5 little hearts</h3>
+        <p>Tekan tombol mulai, lalu tap hati yang muncul sebelum menghilang. Kumpulkan 5 hati untuk membuka pesan
+          rahasia!</p>
+        <div class="game-stats">
+          <div class="stat">Hearts: <b id="score">0</b> / 5</div>
+          <div class="stat">Time: <b id="time">20</b>s</div>
+        </div>
+        <button class="pill" id="startGame">Start the game ♡</button>
+        <div class="playfield" id="playfield" aria-label="Area permainan"></div>
+        <div class="game-message" id="gameMessage">Katanya ada sesuatu setelah kamu menang ✨</div>
+      </div>
+    </section>
+
+    <section id="message" class="screen" data-step="4">
+      <div class="note">
+        <div style="font-size:2rem">💗 🩵</div>
+        <h2>A little note for you</h2>
+        <p>Maybe this is just a small collection of photos and videos, but I made it with a warm thought of you. Thank
+          you for being someone who makes ordinary moments feel a little more special</p>
+        <p style="margin-top:18px;font-family:'Playfair Display',serif;font-style:italic">— someone who thinks you're
+          special ♡</p>
+        <div class="screen-action"><button class="pill" type="button" data-go="0">Back to the beginning ↺</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="step-nav" id="stepNav" aria-label="Indikator halaman">
+    <div class="step-progress">
+      <strong id="stepLabel" aria-live="polite"></strong>
+      <div class="step-dots" id="stepDots" aria-hidden="true">
+        <span class="current"></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <footer>made with ♡ just for you</footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="modal-inner">
+      <button class="close" id="closeModal" aria-label="Tutup">×</button><button class="prev" id="prevPhoto"
+        aria-label="Foto sebelumnya">‹</button>
+      <img id="modalImage" src="" alt="Foto diperbesar"><button class="next" id="nextPhoto"
+        aria-label="Foto berikutnya">›</button>
+      <div class="modal-count" id="modalCount"></div>
+    </div>
+  </div>
+
+  <script>
+    const photoFiles = ['assets/foto1.jpg', 'assets/foto2.jpg', 'assets/foto3.jpg', 'assets/foto4.jpg', 'assets/foto5.jpg'];
+    const modal = document.getElementById('modal'), modalImage = document.getElementById('modalImage'), modalCount = document.getElementById('modalCount');
+    let currentPhoto = 0;
+    function showPhoto(i) { currentPhoto = (i + photoFiles.length) % photoFiles.length; modalImage.src = photoFiles[currentPhoto]; modalCount.textContent = `${currentPhoto + 1} / ${photoFiles.length}`; modal.classList.add('open'); document.body.style.overflow = 'hidden' }
+    function closePhoto() { modal.classList.remove('open'); document.body.style.overflow = '' }
+    document.querySelectorAll('.polaroid').forEach(card => card.addEventListener('click', () => showPhoto(Number(card.dataset.index))));
+    document.getElementById('closeModal').addEventListener('click', closePhoto);
+    document.getElementById('prevPhoto').addEventListener('click', () => showPhoto(currentPhoto - 1));
+    document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1));
+    modal.addEventListener('click', e => { if (e.target === modal) closePhoto() });
+    document.addEventListener('keydown', e => { if (!modal.classList.contains('open')) return; if (e.key === 'Escape') closePhoto(); if (e.key === 'ArrowLeft') showPhoto(currentPhoto - 1); if (e.key === 'ArrowRight') showPhoto(currentPhoto + 1) });
+    document.getElementById('openAlbum').addEventListener('click', () => { showStep(1); playMusic() });
+
+    // Try autoplay when the page opens. Some browsers block autoplay with sound.
+    const music = document.getElementById('bgMusic'), musicToggle = document.getElementById('musicToggle'), musicLabel = document.getElementById('musicLabel');
+    async function playMusic() {
+      try {
+        await music.play();
+        musicToggle.classList.add('playing');
+        musicLabel.textContent = 'Now Playing';
+      } catch (e) {
+        musicLabel.textContent = 'Tap anywhere to play';
+      }
+    }
+    function pauseMusic() {
+      music.pause();
+      musicToggle.classList.remove('playing');
+      musicLabel.textContent = 'Play our song';
+    }
+
+    // Attempt immediately; if blocked, the first interaction anywhere starts the music.
+    playMusic();
+    function startMusicOnFirstInteraction() {
+      if (music.paused) playMusic();
+      document.removeEventListener('pointerdown', startMusicOnFirstInteraction);
+      document.removeEventListener('keydown', startMusicOnFirstInteraction);
+    }
+    document.addEventListener('pointerdown', startMusicOnFirstInteraction, { once: true });
+    document.addEventListener('keydown', startMusicOnFirstInteraction, { once: true });
+
+    musicToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      music.paused ? playMusic() : pauseMusic();
+    });
+
+    // Gentle floating hearts in the background.
+    const heartLayer = document.getElementById('hearts');
+    function floatHeart() {
+      const h = document.createElement('span');
+      h.className = 'float-heart';
+      h.textContent = ['♡', '♥', '✧', '✦'][Math.floor(Math.random() * 4)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (12 + Math.random() * 20) + 'px';
+      h.style.animationDuration = (11 + Math.random() * 9) + 's';
+      h.style.animationDelay = (Math.random() * 1.5) + 's';
+      heartLayer.appendChild(h);
+      setTimeout(() => h.remove(), 22000);
+    }
+    for (let i = 0; i < 7; i++) setTimeout(floatHeart, i * 900);
+    setInterval(floatHeart, 2400);
+
+    // Tiny heart-catching game.
+    const field = document.getElementById('playfield'), scoreEl = document.getElementById('score'), timeEl = document.getElementById('time'), message = document.getElementById('gameMessage'), startBtn = document.getElementById('startGame');
+    let score = 0, timeLeft = 20, gameTimer = null, spawnTimer = null, playing = false;
+    function endGame(won) { playing = false; clearInterval(gameTimer); clearInterval(spawnTimer); field.innerHTML = ''; startBtn.textContent = 'Play again ♡'; if (won) { message.textContent = 'You did it! You caught all the love. Scroll down for your little note 💗'; showStep(4); } else { message.textContent = 'Aww, almost! Try again — those hearts are slippery 🩵'; } }
+    function spawnGameHeart() { if (!playing) return; const b = document.createElement('button'); b.className = 'game-heart'; b.type = 'button'; b.textContent = ['💗', '🩵', '♡', '💖'][Math.floor(Math.random() * 4)]; b.setAttribute('aria-label', 'Catch heart'); const maxX = Math.max(0, field.clientWidth - 48), maxY = Math.max(0, field.clientHeight - 48); b.style.left = Math.random() * maxX + 'px'; b.style.top = Math.random() * maxY + 'px'; b.addEventListener('click', () => { if (!playing) return; score++; scoreEl.textContent = score; b.remove(); if (score >= 5) endGame(true); else message.textContent = 'Yay! One more little heart ✨'; }); field.appendChild(b); setTimeout(() => b.remove(), 1150); }
+    function startGame() { clearInterval(gameTimer); clearInterval(spawnTimer); score = 0; timeLeft = 20; playing = true; scoreEl.textContent = score; timeEl.textContent = timeLeft; field.innerHTML = ''; message.textContent = 'Go go go! Catch those hearts!'; startBtn.textContent = 'Game in progress...'; spawnGameHeart(); spawnTimer = setInterval(spawnGameHeart, 650); gameTimer = setInterval(() => { timeLeft--; timeEl.textContent = timeLeft; if (timeLeft <= 0 && playing) endGame(false) }, 1000); }
+    startBtn.addEventListener('click', startGame);
+
+    // Keep video playback mutually exclusive.
+    document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(other => { if (other !== v) other.pause() })));
+  </script>
+
+  <script>
+    // Guided flow: the fixed dots only indicate the current screen.
+    // Navigation actions stay inside each screen to avoid duplicate controls.
+    const guidedScreens = [
+      document.querySelector('.hero.screen'),
+      document.getElementById('memories'),
+      document.getElementById('videos'),
+      document.getElementById('game'),
+      document.getElementById('message')
+    ];
+    let activeStep = 0;
+
+    function showStep(index) {
+      activeStep = Math.max(0, Math.min(guidedScreens.length - 1, index));
+      guidedScreens.forEach((screen, i) => screen.classList.toggle('active', i === activeStep));
+      document.querySelectorAll('#stepDots span').forEach((dot, i) => {
+        dot.classList.toggle('current', i === activeStep);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-go]').forEach(button => {
+      button.addEventListener('click', () => showStep(Number(button.dataset.go)));
+    });
+
+    // Make the dots a subtle page indicator, not a second set of buttons.
+    showStep(0);
+  </script>
+
+</body>
+
+</html>
